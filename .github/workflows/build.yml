@@ -37,7 +37,7 @@ jobs:
     - name: Set up Gradle (caches dependencies and wrapper in ~/.gradle)
       uses: gradle/actions/setup-gradle@v6
       with:
-        cache-provider: basic
+        cache-provider: enhanced
     - name: Build with Gradle
       run: ./gradlew buildCI installDist --scan --info --stacktrace
     - name: Generate SHA256SUMS (Linux)
@@ -80,7 +80,7 @@ jobs:
       - name: Set up Gradle (caches dependencies and wrapper in ~/.gradle)
         uses: gradle/actions/setup-gradle@v6
         with:
-          cache-provider: basic
+          cache-provider: enhanced
       - name: Build with Gradle
         run: ./gradlew javadocAll --scan --info --stacktrace
       - name: Upload artifacts
@@ -110,7 +110,7 @@ jobs:
       - name: Set up Gradle (caches dependencies and wrapper in ~/.gradle)
         uses: gradle/actions/setup-gradle@v6
         with:
-          cache-provider: basic
+          cache-provider: enhanced
       # Unlike `graalvm/setup-graalvm`, `actions/setup-java` doesn't set `GRAALVM_HOME` so we'll do it explicitly.
       # The cj-btc-cli and consensusj-jrpc modules require `GRAALVM_HOME` to be set.
       - name: Set GRAALVM_HOME
@@ -141,7 +141,7 @@ jobs:
       - name: Set up Gradle (caches dependencies in ~/.gradle)
         uses: gradle/actions/setup-gradle@v6
         with:
-          cache-provider: basic
+          cache-provider: enhanced
       # pre-build the shell separately to avoid skewing the run time of the next
       # step and have clear point of failure should the shell fail to build
       - name: Pre-build devShell
@@ -176,7 +176,7 @@ jobs:
       - name: Set up Gradle (caches dependencies in ~/.gradle)
         uses: gradle/actions/setup-gradle@v6
         with:
-          cache-provider: basic
+          cache-provider: enhanced
       - name: Build in Nix development shell
         run: nix develop -c gradle buildCI installDist consensusj-jrpc-echod:nativeTest nativeCompile
 
