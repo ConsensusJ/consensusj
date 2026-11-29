@@ -134,7 +134,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       # Gradle comes from the Nix devShell; setup-gradle only caches ~/.gradle here
@@ -169,7 +169,7 @@ jobs:
       - name: Git checkout
         uses: actions/checkout@v7
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       # Gradle comes from the Nix devShell; setup-gradle only caches ~/.gradle here
@@ -191,7 +191,7 @@ jobs:
       - name: Git checkout
         uses: actions/checkout@v7
       - name: Install Nix
-        uses: cachix/install-nix-action@v31
+        uses: cachix/install-nix-action@v32
         with:
           github_access_token: ${{ secrets.GITHUB_TOKEN }}
       # Cache /nix/store paths built here, incl. the Maven artifacts fetched via nix-deps.json
