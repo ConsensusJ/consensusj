@@ -111,10 +111,6 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
         with:
           cache-provider: enhanced
-      # Unlike `graalvm/setup-graalvm`, `actions/setup-java` doesn't set `GRAALVM_HOME` so we'll do it explicitly.
-      # The cj-btc-cli and consensusj-jrpc modules require `GRAALVM_HOME` to be set.
-      - name: Set GRAALVM_HOME
-        run: echo "GRAALVM_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
       - name: Build with Gradle
         run: ./gradlew consensusj-jrpc-echod:nativeTest nativeCompile --scan --info --stacktrace
       - name: Upload jrpc tool as artifact
