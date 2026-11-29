@@ -13,7 +13,7 @@ jobs:
     name: "Validate Gradle Wrapper"
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: gradle/actions/wrapper-validation@v5
 
   build_gradle:
@@ -28,7 +28,7 @@ jobs:
     name: ${{ matrix.os }} JDK ${{ matrix.java }}
     steps:
     - name: Git checkout
-      uses: actions/checkout@v6
+      uses: actions/checkout@v7
     - name: Set up Java
       uses: actions/setup-java@v5
       with:
@@ -71,7 +71,7 @@ jobs:
     name: JavadocAll ${{ matrix.os }} JDK ${{ matrix.java }}
     steps:
       - name: Git checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Set up Java
         uses: actions/setup-java@v5
         with:
@@ -101,7 +101,7 @@ jobs:
     name: ${{ matrix.os }} JDK ${{ matrix.java-version }}.${{ matrix.distribution }}
     steps:
       - name: Git checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Set up Java (GraalVM)
         uses: actions/setup-java@v5
         with:
@@ -132,7 +132,7 @@ jobs:
       fail-fast: false
     name: RegTest ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install Nix
         uses: cachix/install-nix-action@v31
         with:
@@ -167,7 +167,7 @@ jobs:
     name: ${{ matrix.os }} Nix Devshell
     steps:
       - name: Git checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Install Nix
         uses: cachix/install-nix-action@v31
         with:
@@ -189,7 +189,7 @@ jobs:
     name: ${{ matrix.os }} Nix Package
     steps:
       - name: Git checkout
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Install Nix
         uses: cachix/install-nix-action@v31
         with:
