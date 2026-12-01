@@ -20,7 +20,7 @@ reactiveStreams = "1.0.4"
 jspecify = "1.0.1"
 xchange = "5.2.2"
 commonsCli = "1.11.0"
-awaitility = "4.3.0"
+awaitility = "4.4.0"
 errorproneCore = "2.50.0"
 
 [libraries]
