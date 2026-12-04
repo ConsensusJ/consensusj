@@ -112,7 +112,7 @@ jobs:
         with:
           cache-provider: enhanced
       - name: Build with Gradle
-        run: ./gradlew consensusj-jrpc-echod:nativeTest nativeCompile --scan --info --stacktrace
+        run: ./gradlew nativeTest nativeCompile --scan --info --stacktrace
       - name: Upload jrpc tool as artifact
         uses: actions/upload-artifact@v7
         with:
@@ -174,7 +174,7 @@ jobs:
         with:
           cache-provider: enhanced
       - name: Build in Nix development shell
-        run: nix develop -c gradle buildCI installDist consensusj-jrpc-echod:nativeTest nativeCompile
+        run: nix develop -c gradle buildCI installDist nativeTest nativeCompile
 
   build_nix_package:
     runs-on: ${{ matrix.os }}
